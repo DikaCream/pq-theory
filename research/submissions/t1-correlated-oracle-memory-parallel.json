@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: correlated-table quantum memory bound for arbitrary subnormalized outcome effects",
+  "claim": "Let μ be a probability law on finite tables f : X → Y with conditional atom cap μ(f) ≤ η Σ_y μ(f[x↦y]). An unrestricted encoder transfers any subnormalized quantum state ρ(f) on a register of dimension ≤ 2^S. Let E(x,y) be any fixed positive outcome effects whose total expected mass is ≤ 1 on every substate, each with expectation ≤ β for β>0. Then the expected mass of matching outcomes (x,f(x)) is ≤ min(1,4(S+2)max(η,β)). The theorem applies without independence between rows of f or any restriction on the process inducing the effects, including effective outcome measurements of independent online oracle algorithms.",
+  "novelty": "The closest work is playfaculty/pq-theory#3347 (closed, unmerged), a uniform independent first-slice and sequential fresh-oracle bound. We explicitly adapt its licensed spectral trace exchange and positive spectral slope argument; these are not claimed original. The new step defines reversible conditional-row flow μ(f)μ(f[x↦y])/Σ_z μ(f[x↦z]), proves its marginal, symmetry, and domination by ημ(f) even on zero-mass rows, and lifts trace exchange to correlated laws via that flow. The theorem exposes an arbitrary positive outcome-effect interface, separating the offline conditional atom cap from the online effect cap. This proves a general correlated-table quantum guessing bound—not a sequential oracle restriction or a rescaled uniform-table average—and is reusable with alternative online models that can establish their own effect cap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3347",
+      "relationship": "Closest proof: uniform independent first slice and sequential query cap. Licensed spectral/trace and supporting-line lemmas are adapted with attribution; the weighted row-resampling argument and correlated-law effect-interface theorem are different."
+    },
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000095-quantum-collisions-need-memory",
+      "relationship": "Origin of the memory tradeoff research direction; this proves a restricted one-way transfer bound, not the general collision time-space conjecture."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1201.6002",
+      "relationship": "Exchangeable-pair matrix concentration informs the spectral trace method, here specialized to reversible conditional resampling."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelPreimage.lean",
+      "relationship": "Possible application: pinned parallel preimage theorem supplies an online cap after proving the effect representation; that runtime lift is not part of this submitted theorem."
+    }
+  ],
+  "research_direction": "Summit T1: correlated-table quantum memory bound with arbitrary subnormalized outcome effects",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3347",
+        "title": "One-way quantum memory bound for collisions across two random-oracle slices",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Explicitly adapt spectral Frame, trace exchange and positive-moment slope argument from the CC0-1.0 OR MIT OR Apache-2.0 licensed source. New theorem handles correlated nonuniform laws and arbitrary outcome effects; weighted row flow and concentration proof are new.",
+        "priority_evidence": "PR #3347 head 3d7a69dbcdc6228e4b279780828bb726226f005b, not merged when inspected."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-correlated-oracle-memory-parallel.json",
+    "reproduce": "Run pnp check research/submissions/t1-correlated-oracle-memory-parallel.json --lean with the current pinned pq-theory Policy v7 Lean 4.36.0 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "DikaCream selected the research direction; with AI assistance the weighted conditional-resampling argument and correlated-law concentration theorem were developed. Adapted spectral and supporting-line lemmas from playfaculty PR #3347 are identified in source and novelty; no claim of originality for those lemmas."
+  },
+  "limitations": "A worst-case conditional atom cap given the rest of the table is required; marginal entropy alone does not suffice. Outcome effects are fixed independently of f and obey the stated pointwise and aggregate bounds on every substate. β is a strictly positive upper bound. S bounds transferred memory, not online workspace. No specific query-runtime effect representation, unrestricted same-oracle collision time-space bound, or concrete hash security is proved."
+}
