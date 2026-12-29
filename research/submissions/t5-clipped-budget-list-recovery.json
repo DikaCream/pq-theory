@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: clipped-budget rank and entropy list recovery for folded and multiplicity Reed-Solomon codes",
+  "claim": "For finite-field native folded Reed-Solomon and ordinary-derivative univariate multiplicity codes, take n evaluation blocks of width s, dimension parameter k <= sn and arbitrary candidate lists S_i. Let every word in a candidate set hit at least a whole blocks. For any 2 <= r <= s and L >= 1 put B0 = sum_i min(|S_i|,r+1), B1 = sum_i min(|S_i|,L), d=(k-1)/(s-r+1) and b=(k-1)/(s-r+2). If B0+r*d < (r+1)*a, every nonempty candidate set has affine rank < r. If additionally (a-b) log L > a log(B1/a), there are strictly fewer than L words. The theorem works for unequal and empty lists. For multiplicity codes assume characteristic zero or k <= characteristic; for folded codes assume the pinned admissibility and generator conditions. No decoder or protocol-security result is claimed.",
+  "novelty": "The closest credited #4179 proves a rank and entropy inequality for folded RS using a single raw sum of list sizes. We adapt its explicitly licensed helper proofs with attribution, but charge only min(|S_i|,r+1) in the rank witness and restrict the entropy calculation to an arbitrary L-element sublist, so the two stages use different, finite cardinality budgets. This permits bounds outside the scope even of applying the prior uncapped argument to every punctured domain with the guaranteed remaining hit threshold. Both native folded RS and univariate multiplicity codes are covered using pinned subspace-design theorems. Concrete exact comparison: n=s=64, k=627, a=23, r=11, L=48; list-size histogram 0:31,1:11,2:2,3:5,4:2,5:4,6:3,13:2,14:3,15:1. B0=148, B1=159, 7439/27<276 and 48^639 * 23^1265 > 159^1265. Thus list size <=47 at a^2=529<576 (single-word Johnson squared). For all 23 possible deletion counts and all 63 rank choices, exact arithmetic shows no simultaneous rank/entropy certificate for the requested size under the uncapped argument applied to a punctured code and the guaranteed threshold a-d. This is an explicit strengthened list-recovery guarantee, not a restatement or an assertion of capacity.",
+  "limitations": "Only finite fields, block widths at least r, native folded admissibility or the stated ordinary-derivative characteristic hypothesis, k<=sn, and a,L>=1. This is a deterministic upper bound on candidate cardinality, not a matching lower bound, an algorithm, a security theorem, or a general capacity result. The concrete arithmetic comparison is independent validation of the formal conditions; the theorem is not a Lean proof of the 1,449 specific numeric comparisons. The puncturing comparison is against the guaranteed hit count a-d and raw-budget rank/entropy certificate, not every possible prior list-recovery technique.",
+  "research_direction": "Summit T5.2 beyond-Johnson list recovery: cardinality-clipped subspace-design rank and entropy bounds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4179",
+      "relationship": "Credited raw-budget folded-RS entropy bound. Licensed entropy and affine-rank helper proofs are adapted and attributed; the finite rank-witness cap and arbitrary L-sublist cap are the new mathematical steps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3387",
+      "relationship": "Credited Johnson-regime 2-folded RS list-recovery bound; our argument uses all admissible fold widths and can be below Johnson."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1144",
+      "relationship": "RS binomial moments and packing for unequal list sizes; not a subspace-design rank and entropy certificate."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Pinned folded and multiplicity code subspace-design bounds used directly and not claimed as new."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "Pinned native uniform list-decoding capacity results; our clipped list-recovery bound uses arbitrary lists."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read credited folded-RS total-budget proof, selected the exact finite rank witness and a fixed-size sublist, derived cardinality clipping separately at each stage, and screened a strict separation from the uncapped puncturing certificate using exact integer arithmetic."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-clipped-budget-list-recovery.json",
+    "reproduce": "Run pnp check research/submissions/t5-clipped-budget-list-recovery.json --lean under the pinned policy. The artifact comment contains exact numeric comparison instructions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Derived the rank-witness clipping and finite L-sublist entropy cutoff for folded and multiplicity RS, adapted and attributed #4179 helper proofs, and verified the strict numerical separation with exact arithmetic."
+  }
+}
